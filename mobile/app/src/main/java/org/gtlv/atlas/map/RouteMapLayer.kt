@@ -2,6 +2,7 @@ package org.gtlv.atlas.map
 
 import androidx.core.graphics.toColorInt
 import org.gtlv.core.geoservice.RoutePoint
+import org.gtlv.core.map.addRouteLineLayer
 import org.maplibre.android.maps.Style
 import org.maplibre.android.style.layers.LineLayer
 import org.maplibre.android.style.layers.CircleLayer
@@ -39,15 +40,7 @@ internal fun Style.addRouteLayer() {
             PropertyFactory.lineCap(Property.LINE_CAP_ROUND)
         )
 
-        val firstLabelLayerId = layers
-            .firstOrNull { it is SymbolLayer }
-            ?.id
-
-        if (firstLabelLayerId != null) {
-            addLayerBelow(routeLayer, firstLabelLayerId)
-        } else {
-            addLayer(routeLayer)
-        }
+        addRouteLineLayer(routeLayer)
     }
 
     addEndpointLayersIfMissing(

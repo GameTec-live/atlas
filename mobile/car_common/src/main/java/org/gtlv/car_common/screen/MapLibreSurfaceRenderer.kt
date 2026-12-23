@@ -35,6 +35,7 @@ import org.gtlv.core.location.AtlasLocation
 import org.gtlv.core.job.JobNotification
 import org.gtlv.core.job.UnassignedJobNotification
 import org.gtlv.core.map.addLiveMapUserLayers
+import org.gtlv.core.map.addRouteLineLayer
 import org.gtlv.core.map.liveMapMarkerColor
 import org.gtlv.core.map.updateLiveMapUsers
 import org.gtlv.core.geoservice.RoutePoint
@@ -58,7 +59,6 @@ import org.maplibre.android.style.layers.CircleLayer
 import org.maplibre.android.style.layers.LineLayer
 import org.maplibre.android.style.layers.Property
 import org.maplibre.android.style.layers.PropertyFactory
-import org.maplibre.android.style.layers.SymbolLayer
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.geojson.Feature
 import org.maplibre.geojson.FeatureCollection
@@ -2356,14 +2356,7 @@ private fun Style.addAutomotiveRouteLayers() {
             PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
             PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
         )
-        val firstLabelLayerId = layers
-            .firstOrNull { it is SymbolLayer }
-            ?.id
-        if (firstLabelLayerId != null) {
-            addLayerBelow(casing, firstLabelLayerId)
-        } else {
-            addLayer(casing)
-        }
+        addRouteLineLayer(casing)
     }
 
     if (getLayer(AUTOMOTIVE_ROUTE_LAYER_ID) == null) {
